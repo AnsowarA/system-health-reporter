@@ -1,0 +1,27 @@
+[project]
+name = "system-health-reporter"
+version = "0.1.0"
+description = "Collect a machine's health into a Markdown report a technician can attach to a ticket."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["psutil>=5.9"]
+
+[project.scripts]
+healthcheck = "health_report.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["health_report"]
+
+[tool.pytest.ini_options]
+addopts = "-v --tb=short"
+
+[tool.ruff.lint]
+ignore = ["EXE002"]
+
+[[tool.mypy.overrides]]
+module = "psutil.*"
+ignore_missing_imports = true
