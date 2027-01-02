@@ -6,8 +6,6 @@
 
 **Skills:** Python, Docker, reporting
 
-**How it was built:** with AI help.
-
 ![system-health-reporter main screenshot](screenshots/02-demo.png)
 
 ---
@@ -15,7 +13,7 @@
 Collects a machine's disk, memory, uptime and pending-update state into a Markdown report a technician could attach straight to a ticket, with findings already flagged by severity.
 
 > [!NOTE]
-> This isn't based on any existing project or brief. I built it with AI help.
+> This isn't based on any existing project or brief.
 
 ## Why build this
 
