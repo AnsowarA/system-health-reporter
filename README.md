@@ -1,9 +1,21 @@
 # System Health Report Generator
 
+**What it is:** A tool that turns a computer's health into a report for a support ticket.
+
+**Why it matters:** It saves a technician from collecting the same facts by hand.
+
+**Skills:** Python, Docker, reporting
+
+**How it was built:** with AI help.
+
+![system-health-reporter main screenshot](screenshots/02-demo.png)
+
+---
+
 Collects a machine's disk, memory, uptime and pending-update state into a Markdown report a technician could attach straight to a ticket, with findings already flagged by severity.
 
 > [!NOTE]
-> This isn't based on any existing project or brief. I designed and built it myself.
+> This isn't based on any existing project or brief. I built it with AI help.
 
 ## Why build this
 
@@ -56,6 +68,6 @@ Every number here is invented (see above), but the findings are real output of t
 - Thresholds (80%/95% disk, 85%/95% memory, 30 days uptime) are reasonable starting points, not tuned against any real fleet's baseline.
 - `_collect_pending_updates` only understands `apt`. On a machine without it, pending updates are silently empty rather than erroring — which is deliberate (one missing piece of data shouldn't crash the whole report) but means "no updates" and "couldn't check" currently look the same.
 
-## What I learned
+## Key lessons
 
 Separating `collector.py` from everything else was the actual design decision here, not an afterthought. Once collection is "read some real numbers, build one plain object," the hard part — deciding what counts as a problem and how to show it — becomes fully testable without ever touching a real OS, and it's also the part a help desk team would actually want to tune over time.
